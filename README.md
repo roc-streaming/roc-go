@@ -168,6 +168,36 @@ for {
 }
 ```
 
+## Examples
+
+There are two standalone command-line examples in the `examples/` directory:
+
+- `sender` generates a stereo sine wave and sends it to a Roc receiver.
+- `receiver` receives audio from a Roc sender and plays it on the default speakers.
+
+Build and run the receiver first:
+
+```bash
+cd examples
+go run ./receiver
+```
+
+Then run the sender in another terminal:
+
+```bash
+cd examples
+go run ./sender -host 127.0.0.1
+```
+
+You can also point the sender to a remote receiver:
+
+```bash
+cd examples
+go run ./sender -host 192.168.0.1
+```
+
+Both commands accept `-source-port`, `-repair-port`, and `-control-port` options. The receiver also accepts `-host` for the local address to bind.
+
 ## Installation
 
 You will need to have Roc Toolkit library and headers installed system-wide. Refer to official build [instructions](https://roc-streaming.org/toolkit/docs/building/user_cookbook.html) on how to install it.
